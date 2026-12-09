@@ -64,5 +64,6 @@ chmod 600 "$APP_DIR/.env"
 ok "文件就位"
 
 cyan "5/5 部署为系统服务"
-cd "$APP_DIR"
-bash deploy.sh 2>&1 | sed 's/^/    /'
+# 从临时目录跑：源码在 $TMP_DIR，目标是 $APP_DIR，不会自己复制自己
+cd "$TMP_DIR"
+bash deploy.sh 2>&1 | sed 's/^/    /' || cyan "  （部分步骤失败，看上面输出；无 systemd 的环境属正常）"
