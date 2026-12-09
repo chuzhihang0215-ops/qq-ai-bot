@@ -60,16 +60,22 @@ fi
 
 cyan "3/6 放置文件到 $APP_DIR"
 mkdir -p "$APP_DIR"
-for f in bot.py requirements.txt daemon.sh start.sh setup_wizard.py README.md RISK.md .env.example; do
-  [ -f "$SRC_DIR/$f" ] && cp -f "$SRC_DIR/$f" "$APP_DIR/$f"
-done
-[ -d "$SRC_DIR/tests" ] && cp -rf "$SRC_DIR/tests" "$APP_DIR/" 2>/dev/null || true
+if [ "$SRC_DIR" != "$APP_DIR" ]; then   # 同目录时跳过，避免 cp 报 same file
+  for f in bot.py requirements.txt daemon.sh start.sh setup_wizard.py README.md RISK.md .env.example; do
+    [ -f "$SRC_DIR/$f" ] && cp -f "$SRC_DIR/$f" "$APP_DIR/$f"
+  done
+  [ -d "$SRC_DIR/tests" ] && cp -rf "$SRC_DIR/tests" "$APP_DIR/" 2>/dev/null || true
+fi
 mkdir -p "$APP_DIR/data" "$APP_DIR/logs"
 
 if [ -f "$APP_DIR/.env" ]; then
   ok "保留已有的 .env（不覆盖你的密钥）"
 else
-  cp -f "$SRC_DIR/.env" "$APP_DIR/.env" 2>/dev/null || die "没找到 .env，先配好再部署"
+  if [ "$SRC_DIR" != "$APP_DIR" ]; then
+    cp -f "$SRC_DIR/.env" "$APP_DIR/.env" 2>/dev/null || die "没找到 .env，先配好再部署"
+  else
+    cp -f "$SRC_DIR/.env.example" "$APP_DIR/.env" 2>/dev/null || die "没找到 .env"
+  fi
   chmod 600 "$APP_DIR/.env"
   ok "已复制 .env 并设为 600（只有 $SVC_USER 能读）"
 fi
