@@ -27,4 +27,4 @@ Or copy `.env.example` to `.env` and fill in `QQ_APP_ID`, `QQ_CLIENT_SECRET`, `L
 
 ## License
 
-No LICENSE file is included in this repository yet.
+MIT License. See the LICENSE file.
