@@ -1,3 +1,5 @@
+[English](README.en.md)
+
 # QQ 机器人 × AI 一键接入
 
 一个文件（`bot.py`）+ 一个 `.env`，把 QQ 官方机器人接到任意 OpenAI 兼容的大模型。
